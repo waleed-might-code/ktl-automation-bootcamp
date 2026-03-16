@@ -1,0 +1,1941 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script data-pexo-debug>
+(function(){
+  window.__PEXO_ERRORS__=[];
+  window.onerror=function(m,s,l,c,e){window.__PEXO_ERRORS__.push({type:'error',msg:m,src:s,line:l,col:c});console.error('[PEXO]',m,s+':'+l);};
+  window.addEventListener('unhandledrejection',function(e){window.__PEXO_ERRORS__.push({type:'promise',msg:String(e.reason)});console.error('[PEXO] Unhandled:',e.reason);});
+  var _ce=console.error;console.error=function(){_ce.apply(console,arguments);window.__PEXO_ERRORS__.push({type:'console.error',msg:Array.from(arguments).join(' ')});};
+})();
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KTL Automation & Backend Bootcamp - 7 Days</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        .header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        .overview {
+            background: #f8f9fa;
+            padding: 30px 40px;
+            border-bottom: 3px solid #667eea;
+        }
+        .overview h2 {
+            color: #1e3c72;
+            margin-bottom: 15px;
+        }
+        .overview ul {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .overview li {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .overview li strong {
+            color: #764ba2;
+        }
+        .day {
+            padding: 40px;
+            border-bottom: 2px solid #e9ecef;
+        }
+        .day:last-child {
+            border-bottom: none;
+        }
+        .day-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px 30px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+        }
+        .day-header h2 {
+            font-size: 2.2em;
+            margin-bottom: 5px;
+        }
+        .day-header p {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+        .task {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-left: 5px solid #667eea;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .task:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+        .task h3 {
+            color: #1e3c72;
+            font-size: 1.6em;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .task-time {
+            background: #764ba2;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.6em;
+            font-weight: normal;
+        }
+        .section {
+            margin: 15px 0;
+        }
+        .section h4 {
+            color: #764ba2;
+            margin-bottom: 8px;
+            font-size: 1.1em;
+        }
+        .section p, .section ul {
+            color: #555;
+            margin-left: 10px;
+        }
+        .section ul {
+            list-style: disc;
+            margin-left: 30px;
+        }
+        .section li {
+            margin: 5px 0;
+        }
+        .youtube-queries {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            border-radius: 8px;
+            padding: 12px;
+            margin-top: 10px;
+        }
+        .youtube-queries h4 {
+            color: #856404;
+        }
+        .youtube-queries code {
+            background: white;
+            padding: 3px 8px;
+            border-radius: 4px;
+            display: inline-block;
+            margin: 3px;
+            font-size: 0.9em;
+        }
+        .proof {
+            background: #d4edda;
+            border: 1px solid #28a745;
+            border-radius: 8px;
+            padding: 12px;
+            margin-top: 10px;
+        }
+        .proof h4 {
+            color: #155724;
+        }
+        .whatsapp-link {
+            color: #25D366;
+            font-weight: bold;
+            text-decoration: none;
+        }
+        .whatsapp-link:hover {
+            text-decoration: underline;
+        }
+        .important-note {
+            background: #f8d7da;
+            border: 2px solid #dc3545;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        .important-note h3 {
+            color: #721c24;
+            margin-bottom: 10px;
+        }
+        .important-note p {
+            color: #721c24;
+            font-size: 1.1em;
+        }
+        code {
+            background: #e9ecef;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            color: #d63384;
+        }
+        .footer {
+            background: #1e3c72;
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        .footer h3 {
+            margin-bottom: 15px;
+        }
+        .footer p {
+            font-size: 1.1em;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚀 KTL AUTOMATION & BACKEND BOOTCAMP</h1>
+            <p>7 Days | 12 Hours/Day | Heavy Automation, Scraping, Backend & Data Engineering</p>
+        </div>
+
+        <div class="overview">
+            <h2>📋 Bootcamp Overview</h2>
+            <p>This is an intensive, hands-on bootcamp designed for developers who already know Make, n8n, and Selenium. You'll dive deep into production-grade automation workflows, complex web scraping, backend development, data pipelines, and multi-language programming.</p>
+            
+            <div class="important-note">
+                <h3>⚠️ CRITICAL RULE</h3>
+                <p>If you don't understand ANYTHING, use ChatGPT/Claude IMMEDIATELY. Don't waste time being stuck. Ask AI, learn, then execute.</p>
+                <p>Submit ALL proof of completion to WhatsApp: <a href="https://wa.me/923461115757" class="whatsapp-link" target="_blank">+92 346 1115757</a></p>
+            </div>
+
+            <h3 style="margin-top: 25px; color: #1e3c72;">What You'll Master:</h3>
+            <ul>
+                <li><strong>Advanced Web Scraping:</strong> Amazon bulk scraping, Noon.com, pagination, anti-detection, proxy rotation</li>
+                <li><strong>Data Engineering:</strong> Cleaning, deduping, CSV/JSON/YAML processing, data validation, exports</li>
+                <li><strong>Backend Development:</strong> Flask deep dive, routing, APIs, request/response, middleware, error handling</li>
+                <li><strong>Automation Workflows:</strong> Webhook flows, parser chains, scheduled tasks, monitoring, change detection</li>
+                <li><strong>DevOps Basics:</strong> Docker, containers, environment variables, package management, deployment</li>
+                <li><strong>Multi-Language:</strong> Python, Node.js, Go, Rust basics, SQL, HTTP protocols</li>
+                <li><strong>Problem Solving:</strong> LeetCode challenges, algorithm thinking, optimization</li>
+                <li><strong>Production Skills:</strong> Logging, debugging, error handling, monitoring, alerting</li>
+            </ul>
+        </div>
+
+        <!-- DAY 1 -->
+        <div class="day">
+            <div class="day-header">
+                <h2>📅 Day 1: Python Fundamentals & Flask Foundation</h2>
+                <p>Master Python basics, data structures, and build your first Flask API</p>
+            </div>
+
+            <div class="task">
+                <h3>Task 1.1: Python Data Types Deep Dive <span class="task-time">2 hours</span></h3>
+                
+                <div class="section">
+                    <h4>🎯 What To Do:</h4>
+                    <p>Create a Python script called <code>data_types_master.py</code> that demonstrates every major data type and operation:</p>
+                    <ul>
+                        <li>Strings: slicing, formatting (f-strings), methods (split, join, replace, strip)</li>
+                        <li>Lists: append, extend, pop, slicing, list comprehensions, sorting</li>
+                        <li>Dictionaries: get, update, keys, values, items, nested dicts, dict comprehensions</li>
+                        <li>Sets: union, intersection, difference, add, remove</li>
+                        <li>Tuples: immutability, unpacking, named tuples</li>
+                        <li>Type conversion: int(), str(), float(), list(), dict()</li>
+                        <li>Boolean operations: and, or, not, truthiness</li>
+                    </ul>
+                </div>
+
+                <div class="section">
+                    <h4>📚 What You Learn:</h4>
+                    <p>Data structures are the foundation of everything. You'll use dicts for JSON, lists for arrays, sets for deduping. Understanding when to use each type is critical for automation and data processing.</p>
+                </div>
+
+                <div class="section">
+                    <h4>🎮 Fun Activity:</h4>
+                    <p>Build a mini contact manager using only dicts and lists. Add contacts, search by name, remove duplicates, export to a formatted string.</p>
+                </div>
+
+                <div class="section">
+                    <h4>✅ Expected Output:</h4>
+                    <p>A script that prints examples of every operation with clear comments. Should show list comprehension creating a list of squares, dict comprehension filtering data, set operations removing duplicates from two lists.</p>
+                </div>
+
+                <div class="youtube-queries">
+                    <h4>🔍 YouTube Search Queries:</h4>
+                    <code>Python data structures tutorial</code>
+                    <code>Python lists vs tuples vs sets</code>
+                    <code>Python dictionary comprehension</code>
+                    <code>Python f-strings formatting</code>
+                </div>
+
+                <div class="proof">
+                    <h4>📸 Proof of Completion:</h4>
+                    <p>Screenshot of your script running in terminal showing all outputs + send the .py file to <a href="https://wa.me/923461115757" class="whatsapp-link" target="_blank">WhatsApp</a></p>
+                </div>
+            </div>
+
+            <div class="task">
+                <h3>Task 1.2: Functions, Args, Kwargs & Decorators <span class="task-time">2 hours</span></h3>
+                
+                <div class="section">
+                    <h4>🎯 What To Do:</h4>
+                    <p>Create <code>functions_master.py</code> demonstrating:</p>
+                    <ul>
+                        <li>Basic functions with parameters and return values</li>
+                        <li>Default arguments and keyword arguments</li>
+                        <li>*args and **kwargs usage</li>
+                        <li>Lambda functions and map/filter/reduce</li>
+                        <li>Simple decorators (timing decorator, logging decorator)</li>
+                        <li>Nested functions and closures</li>
+                    </ul>
+                </div>
+
+                <div class="section">
+                    <h4>📚 What You Learn:</h4>
+                    <p>Functions are reusable code blocks. Decorators are used everywhere in Flask (@app.route). Understanding *args/**kwargs is essential for flexible APIs and wrapper functions.</p>
+                </div>
+
+                <div class="section">
+                    <h4>🎮 Fun Activity:</h4>
+                    <p>Build a decorator that measures execution time of any function. Apply it to a slow function (like calculating fibonacci) and see the timing output.</p>
+                </div>
+
+                <div class="section">
+                    <h4>✅ Expected Output:</h4>
+                    <p>Script showing a timing decorator wrapping multiple functions, lambda functions filtering a list of numbers, and a function using **kwargs to accept any number of named parameters.</p>
+                </div>
+
+                <div class="youtube-queries">
+                    <h4>🔍 YouTube Search Queries:</h4>
+                    <code>Python functions tutorial</code>
+                    <code>Python args kwargs explained</code>
+                    <code>Python decorators tutorial</code>
+                    <code>Python lambda functions</code>
+                </div>
+
+                <div class="proof">
+                    <h4>📸 Proof of Completion:</h4>
+                    <p>Screenshot + code file to <a href="https://wa.me/923461115757" class="whatsapp-link" target="_blank">WhatsApp</a></p>
+                </div>
+            </div>
+
+            <div class="task">
+                <h3>Task 5.5: API Authentication & Security (1.5 hours)</h3>
+                <p><strong>What to do:</strong> Build a Flask API with JWT authentication, API key validation, rate limiting, and secure headers.</p>
+                <p><strong>What you learn:</strong> API security patterns, JWT tokens, rate limiting, CORS, secure headers, authentication middleware.</p>
+                <p><strong>Fun activity:</strong> Create a "secure vault API" that requires authentication to access secret data.</p>
+                <p><strong>Expected output:</strong> Flask API with /login, /protected endpoints, JWT tokens, rate limiting working.</p>
+                <p><strong>Proof:</strong> Screenshot of Postman/curl showing successful auth flow + rate limit error after 5 requests.</p>
+                <p><strong>YouTube:</strong> "Flask JWT authentication tutorial", "API rate limiting Python", "Flask security best practices"</p>
+            </div>
+
+            <div class="task">
+                <h3>Task 5.6: Webhook Receiver & Processor (1.5 hours)</h3>
+                <p><strong>What to do:</strong> Build a Flask webhook receiver that accepts POST requests, validates signatures, processes data, and stores to JSON file.</p>
+                <p><strong>What you learn:</strong> Webhook patterns, HMAC signature validation, async processing, data persistence, error handling.</p>
+                <p><strong>Fun activity:</strong> Create a webhook that receives "order notifications" and logs them with timestamps.</p>
+                <p><strong>Expected output:</strong> Flask app with /webhook endpoint, signature validation, data stored in orders.json.</p>
+                <p><strong>Proof:</strong> Screenshot of webhook receiving test POST + orders.json file content.</p>
+                <p><strong>YouTube:</strong> "Flask webhook tutorial", "HMAC signature validation Python", "webhook security"</p>
+            </div>
+        </div>
+
+        <div class="day">
+            <h2>Day 6: Advanced Automation & Data Pipelines</h2>
+            
+            <div class="task">
+                <h3>Task 6.1: Multi-Source Data Pipeline (2 hours)</h3>
+                <p><strong>What to do:</strong> Build a pipeline that scrapes 3 different sources (Amazon, Noon, a REST API), merges data, dedupes, cleans, and exports to CSV/JSON.</p>
+                <p><strong>What you learn:</strong> Pipeline architecture, data merging, deduplication algorithms, data cleaning, multi-format exports.</p>
+                <p><strong>Fun activity:</strong> Create a "product aggregator" that finds the same product across sites and shows price comparison.</p>
+                <p><strong>Expected output:</strong> Python script that runs full pipeline, outputs merged_products.csv with deduplicated data.</p>
+                <p><strong>Proof:</strong> Screenshot of script running + CSV file showing merged data from all 3 sources.</p>
+                <p><strong>YouTube:</strong> "Python data pipeline tutorial", "data deduplication Python", "merge datasets Python"</p>
+            </div>
+
+            <div class="task">
+                <h3>Task 6.2: Scheduled Automation with Monitoring (2 hours)</h3>
+                <p><strong>What to do:</strong> Create a Python script that runs every 5 minutes (using schedule library), scrapes a site, detects changes, sends webhook alert if change detected, logs everything.</p>
+                <p><strong>What you learn:</strong> Scheduled tasks, change detection, monitoring patterns, alerting, logging best practices.</p>
+                <p><strong>Fun activity:</strong> Build a "price drop monitor" that alerts you when a product price changes.</p>
+                <p><strong>Expected output:</strong> Python script with schedule, change detection logic, webhook alerts, detailed logs.</p>
+                <p><strong>Proof:</strong> Screenshot of script running in loop + log file showing change detection + webhook alert received.</p>
+                <p><strong>YouTube:</strong> "Python schedule library tutorial", "change detection scraping", "monitoring automation Python"</p>
+            </div>
+
+            <div class="task">
+                <h3>Task 6.3: Docker Containerization (2 hours)</h3>
+                <p><strong>What to do:</strong> Take your Flask app from Day 5, write a Dockerfile, build image, run container, test it works, push to Docker Hub.</p>
+                <p><strong>What you learn:</strong> Docker basics, Dockerfile syntax, image building, container running, port mapping, Docker Hub.</p>
+                <p><strong>Fun activity:</strong> Containerize your app so it can run anywhere with one command.</p>
+                <p><strong>Expected output:</strong> Dockerfile, built image, running container accessible on localhost:5000.</p>
+                <p><strong>Proof:</strong> Screenshot of docker ps showing running container + browser showing Flask app from container.</p>
+                <p><strong>YouTube:</strong> "Docker tutorial for beginners", "Dockerize Flask app", "Docker Hub push tutorial"</p>
+            </div>
+
+            <div class="task">
+                <h3>Task 6.4: Environment Variables & Config Management (1.5 hours)</h3>
+                <p><strong>What to do:</strong> Refactor your scripts to use .env files, python-dotenv, config classes, never hardcode credentials, support dev/prod environments.</p>
+                <p><strong>What you learn:</strong> Environment variables, config management, security best practices, multi-environment setup.</p>
+                <p><strong>Fun activity:</strong> Make your app work in "dev mode" (verbose logs) and "prod mode" (minimal logs) based on ENV var.</p>
+                <p><strong>Expected output:</strong> .env file, config.py class, all scripts using environment variables.</p>
+                <p><strong>Proof:</strong> Screenshot of .env file + script running with different ENV values showing different behavior.</p>
+                <p><strong>YouTube:</strong> "Python dotenv tutorial", "environment variables Python", "Flask config management"</p>
+            </div>
+
+            <div class="task">
+                <h3>Task 6.5: Error Handling & Retry Logic (1.5 hours)</h3>
+                <p><strong>What to do:</strong> Add comprehensive try/except blocks, custom exceptions, retry logic with exponential backoff, error logging to file.</p>
+                <p><strong>What you learn:</strong> Exception handling, retry patterns, exponential backoff, error logging, resilient code.</p>
+                <p><strong>Fun activity:</strong> Make your scraper "unbreakable" - it should retry failed requests 3 times before giving up.</p>
+                <p><strong>Expected output:</strong> Updated scripts with error handling, retry logic, errors.log file.</p>
+                <p><strong>Proof:</strong> Screenshot of script handling network error gracefully + errors.log showing retry attempts.</p>
+                <p><strong>YouTube:</strong> "Python error handling best practices", "retry logic Python", "exponential backoff"</p>
+            </div>
+
+            <div class="task">
+                <h3>Task 6.6: SQL Database Integration (2 hours)</h3>
+                <p><strong>What to do:</strong> Install SQLite, create database, design schema for products table, write Python code to INSERT scraped data, SELECT, UPDATE, DELETE.</p>
+                <p><strong>What you learn:</strong> SQL basics, database design, CRUD operations, SQLite, Python sqlite3 library.</p>
+                <p><strong>Fun activity:</strong> Store all your scraped products in a database instead of CSV files.</p>
+                <p><strong>Expected output:</strong> products.db file, Python script doing CRUD operations, data persisted in database.</p>
+                <p><strong>Proof:</strong> Screenshot of SQL query results + Python script output showing database operations.</p>
+                <p><strong>YouTube:</strong> "SQLite Python tutorial", "SQL basics for beginners", "database design tutorial"</p>
+            </div>
+        </div>
+
+        <div class="day">
+            <h2>Day 7: Advanced Topics & Final Project</h2>
+            
+            <div class="task">
+                <h3>Task 7.1: Go Language Basics & Translation (2 hours)</h3>
+                <p><strong>What to do:</strong> Install Go, learn basic syntax, data types, functions, then translate one of your Python scrapers to Go.</p>
+                <p><strong>What you learn:</strong> Go basics, compiled languages, type systems, Go's concurrency model, language translation.</p>
+                <p><strong>Fun activity:</strong> See how much faster your Go scraper runs compared to Python version.</p>
+                <p><strong>Expected output:</strong> Go installed, hello.go working, translated scraper in scraper.go that runs successfully.</p>
+                <p><strong>Proof:</strong> Screenshot of Go version output + performance comparison with Python version.</p>
+                <p><strong>YouTube:</strong> "Go tutorial for beginners", "Python to Go translation", "Go web scraping"</p>
+            </div>
+
+            <div class="task">
+                <h3>Task 7.2: Rust Basics & Ownership (1.5 hours)</h3>
+                <p><strong>What to do:</strong> Install Rust, learn basic syntax, understand ownership/borrowing, write a simple CLI tool that reads CSV and filters data.</p>
+                <p><strong>What you learn:</strong> Rust basics, ownership model, memory safety, cargo, Rust's type system.</p>
+                <p><strong>Fun activity:</strong> Build a blazing-fast CSV filter tool in Rust.</p>
+                <p><strong>Expected output:</strong> Rust installed, cargo working, CLI tool that filters CSV by criteria.</p>
+                <p><strong>Proof:</strong> Screenshot of Rust tool running + filtered output.</p>
+                <p><strong>YouTube:</strong> "Rust tutorial for beginners", "Rust ownership explained", "Rust CLI tutorial"</p>
+            </div>
+
+            <div class="task">
+                <h3>Task 7.3: LeetCode Challenge - Two Sum & Three Sum (2 hours)</h3>
+                <p><strong>What to do:</strong> Solve LeetCode "Two Sum" and "Three Sum" problems yourself. Understand the algorithm, write clean code, test with examples.</p>
+                <p><strong>What you learn:</strong> Algorithm thinking, hash maps, two-pointer technique, time complexity, problem-solving.</p>
+                <p><strong>Fun activity:</strong> Challenge yourself to solve without looking at solutions first.</p>
+                <p><strong>Expected output:</strong> Python solutions for both problems that pass all test cases.</p>
+                <p><strong>Proof:</strong> Screenshot of LeetCode showing "Accepted" for both problems.</p>
+                <p><strong>YouTube:</strong> "Two Sum LeetCode explanation", "Three Sum algorithm", "LeetCode problem solving tips"</p>
+            </div>
+
+            <div class="task">
+                <h3>Task 7.4: HTTP Deep Dive (1.5 hours)</h3>
+                <p><strong>What to do:</strong> Learn HTTP methods, status codes, headers, request/response cycle, cookies, sessions, HTTPS, REST principles.</p>
+                <p><strong>What you learn:</strong> HTTP protocol, web fundamentals, REST API design, security basics.</p>
+                <p><strong>Fun activity:</strong> Use curl to make different HTTP requests and understand what's happening under the hood.</p>
+                <p><strong>Expected output:</strong> Document with examples of GET, POST, PUT, DELETE requests and their responses.</p>
+                <p><strong>Proof:</strong> Screenshot of curl commands + responses showing different HTTP methods and status codes.</p>
+                <p><strong>YouTube:</strong> "HTTP protocol explained", "REST API tutorial", "HTTP headers explained"</p>
+            </div>
+
+            <div class="task">
+                <h3>Task 7.5: Final Project - Complete Automation Dashboard (3 hours)</h3>
+                <p><strong>What to do:</strong> Build a Flask dashboard that shows: all your automation tasks, their status (running/stopped), last run time, logs, ability to trigger tasks manually, view scraped data, export data.</p>
+                <p><strong>What you learn:</strong> Full-stack development, dashboard design, task management, real-time updates, data visualization.</p>
+                <p><strong>Fun activity:</strong> Create your own "automation control center" that manages all your scrapers and workflows.</p>
+                <p><strong>Expected output:</strong> Flask app with beautiful dashboard, task cards, status indicators, manual trigger buttons, data tables.</p>
+                <p><strong>Proof:</strong> Screenshot of dashboard showing all features working + video walkthrough.</p>
+                <p><strong>YouTube:</strong> "Flask dashboard tutorial", "Bootstrap dashboard template", "Flask real-time updates"</p>
+            </div>
+
+            <div class="task">
+                <h3>Task 7.6: Deployment & Production Thinking (1.5 hours)</h3>
+                <p><strong>What to do:</strong> Learn about deployment options (VPS, cloud, containers), process managers (systemd, PM2), reverse proxies (nginx), SSL certificates, monitoring, logging in production.</p>
+                <p><strong>What you learn:</strong> Production deployment, DevOps basics, server management, monitoring, reliability.</p>
+                <p><strong>Fun activity:</strong> Deploy your dashboard to a real server (or simulate with Docker) and make it accessible via URL.</p>
+                <p><strong>Expected output:</strong> Deployment plan document + your app running in production-like environment.</p>
+                <p><strong>Proof:</strong> Screenshot of deployed app with public URL + systemd/PM2 status showing it's running.</p>
+                <p><strong>YouTube:</strong> "Deploy Flask app to VPS", "nginx reverse proxy tutorial", "production deployment best practices"</p>
+            </div>
+        </div>
+
+        <div class="completion">
+            <h2>🎉 Bootcamp Completion</h2>
+            <p>Congratulations! You've completed the KTL Automation & Backend Engineering Bootcamp. You now have hands-on experience with:</p>
+            <ul>
+                <li>Advanced web scraping (pagination, dynamic content, bulk operations)</li>
+                <li>Data pipelines (cleaning, deduping, merging, exporting)</li>
+                <li>Backend development (Flask, APIs, routing, authentication)</li>
+                <li>Automation workflows (scheduling, monitoring, webhooks)</li>
+                <li>Multiple programming languages (Python, Go, Rust)</li>
+                <li>Database operations (SQL, CRUD)</li>
+                <li>Containerization (Docker)</li>
+                <li>Production thinking (deployment, monitoring, security)</li>
+            </ul>
+            <p><strong>Submit ALL your proof of completion to WhatsApp: +923461115757</strong></p>
+            <p>Remember: Use GPT immediately for anything you don't understand. Speed of execution matters!</p>
+        </div>
+    </div>
+</body>
+</html>
+            <div class="task">
+                <h3>Task 1.3: Flask Basics - Your First API <span class="task-time">3 hours</span></h3>
+                
+                <div class="section">
+                    <h4>🎯 What To Do:</h4>
+                    <p>Create a Flask app called <code>flask_basics.py</code> with:</p>
+                    <ul>
+                        <li>5 different routes: GET /, GET /api/status, POST /api/data, GET /api/users/:id, DELETE /api/users/:id</li>
+                        <li>Return JSON responses using jsonify</li>
+                        <li>Accept JSON in POST request body using request.get_json()</li>
+                        <li>Use route parameters and query parameters</li>
+                        <li>Add error handling with try/except and return proper status codes (200, 400, 404, 500)</li>
+                        <li>Use environment variables for PORT and DEBUG mode</li>
+                        <li>Add basic logging to console</li>
+                    </ul>
+                </div>
+
+                <div class="section">
+                    <h4>📚 What You Learn:</h4>
+                    <p>Flask is the foundation of Python backend development. You learn HTTP methods, routing, request/response cycle, JSON handling, status codes, and how APIs work. This is essential for building automation backends.</p>
+                </div>
+
+                <div class="section">
+                    <h4>🎮 Fun Activity:</h4>
+                    <p>Build a simple "Task Manager API" where you can add tasks (POST), get all tasks (GET), get one task by ID (GET), and delete tasks (DELETE). Store tasks in a Python list (in-memory, no database yet).</p>
+                </div>
+
+                <div class="section">
+                    <h4>✅ Expected Output:</h4>
+                    <p>Flask server running on port 5000, test all routes using curl or Postman, show JSON responses. Example: <code>curl -X POST http://localhost:5000/api/data -H "Content-Type: application/json" -d '{"name":"test"}'</code></p>
+                </div>
+
+                <div class="youtube-queries">
+                    <h4>🔍 YouTube Search Queries:</h4>
+                    <code>Flask tutorial for beginners</code>
+                    <code>Flask REST API tutorial</code>
+                    <code>Flask routing and HTTP methods</code>
+                    <code>Flask request response cycle</code>
+                </div>
+
+                <div class="proof">
+                    <h4>📸 Proof of Completion:</h4>
+                    <p>Screenshot of Flask running + curl/Postman requests showing all routes working + code file to <a href="https://wa.me/923461115757" class="whatsapp-link" target="_blank">WhatsApp</a></p>
+                </div>
+            </div>
+
+            <div class="task">
+                <h3>Task 1.4: File Processing & CSV Operations <span class="task-time">2.5 hours</span></h3>
+                
+                <div class="section">
+                    <h4>🎯 What To Do:</h4>
+                    <p>Create <code>file_processor.py</code> that:</p>
+                    <ul>
+                        <li>Reads a CSV file with 1000+ rows of sample data (create it first with fake product data)</li>
+                        <li>Cleans the data: remove empty rows, strip whitespace, handle missing values</li>
+                        <li>Deduplicates based on a specific column (like product ID)</li>
+                        <li>Filters data based on conditions (price > 100, category == "Electronics")</li>
+                        <li>Sorts data by multiple columns</li>
+                        <li>Exports cleaned data to new CSV</li>
+                        <li>Generates a summary report (total rows, duplicates removed, average price, etc.)</li>
+                    </ul>
+                </div>
+
+                <div class="section">
+                    <h4>📚 What You Learn:</h4>
+                    <p>Data cleaning is 80% of automation work. You'll process scraped data, clean it, dedupe it, and export it. CSV is the most common format for data exchange. This is real-world data engineering.</p>
+                </div>
+
+                <div class="section">
+                    <h4>🎮 Fun Activity:</h4>
+                    <p>Generate 1000 fake products using a loop (name, price, category, stock). Add intentional duplicates and messy data. Then clean it and see the before/after stats.</p>
+                </div>
+
+                <div class="section">
+                    <h4>✅ Expected Output:</h4>
+                    <p>Original CSV with 1000 rows, cleaned CSV with fewer rows, console output showing: "Processed 1000 rows, removed 47 duplicates, cleaned 23 empty fields, exported 953 clean rows"</p>
+                </div>
+
+                <div class="youtube-queries">
+                    <h4>🔍 YouTube Search Queries:</h4>
+                    <code>Python CSV file processing</code>
+                    <code>Python pandas data cleaning</code>
+                    <code>Python remove duplicates from CSV</code>
+                    <code>Python file handling tutorial</code>
+                </div>
+
+                <div class="proof">
+                    <h4>📸 Proof of Completion:</h4>
+                    <p>Screenshots of both CSV files + console output + code to <a href="https://wa.me/923461115757" class="whatsapp-link" target="_blank">WhatsApp</a></p>
+                </div>
+            </div>
+
+            <div class="task">
+                <h3>Task 1.5: JSON & YAML Handling + Environment Variables <span class="task-time">2.5 hours</span></h3>
+                
+                <div class="section">
+                    <h4>🎯 What To Do:</h4>
+                    <p>Create <code>config_master.py</code> that:</p>
+                    <ul>
+                        <li>Reads JSON files using json.load() and json.loads()</li>
+                        <li>Writes JSON files with proper formatting (indent=2)</li>
+                        <li>Parses nested JSON structures (API responses with multiple levels)</li>
+                        <li>Reads YAML config files using PyYAML library</li>
+                        <li>Writes YAML files with proper structure</li>
+                        <li>Loads environment variables using os.getenv() and python-dotenv</li>
+                        <li>Creates a .env file with API keys, database URLs, etc.</li>
+                        <li>Builds a config loader that merges .env, YAML config, and defaults</li>
+                    </ul>
+                </div>
+
+                <div class="section">
+                    <h4>📚 What You Learn:</h4>
+                    <p>JSON is the language of APIs. YAML is used for configs (Docker, CI/CD, n8n). Environment variables keep secrets safe. You'll use these daily in automation and backend work.</p>
+                </div>
+
+                <div class="section">
+                    <h4>🎮 Fun Activity:</h4>
+                    <p>Create a config system for a scraper: YAML file has scraper settings (timeout, retries, user-agent), .env has API keys, JSON file has target URLs. Load all three and merge into one config dict.</p>
+                </div>
+
+                <div class="section">
+                    <h4>✅ Expected Output:</h4>
+                    <p>Script that loads config from multiple sources, prints merged config, and demonstrates reading/writing both JSON and YAML with nested structures.</p>
+                </div>
+
+                <div class="youtube-queries">
+                    <h4>🔍 YouTube Search Queries:</h4>
+                    <code>Python JSON tutorial</code>
+                    <code>Python YAML tutorial</code>
+                    <code>Python environment variables dotenv</code>
+                    <code>Python config management</code>
+                </div>
+
+                <div class="proof">
+                    <h4>📸 Proof of Completion:</h4>
+                    <p>Screenshot + all config files + code to <a href="https://wa.me/923461115757" class="whatsapp-link" target="_blank">WhatsApp</a></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- DAY 2 -->
+        <div class="day">
+            <div class="day-header">
+                <h2>📅 Day 2: Advanced Web Scraping & Data Pipelines</h2>
+                <p>Master complex scraping, pagination, anti-detection, and data processing workflows</p>
+            </div>
+
+            <div class="task">
+                <h3>Task 2.1: Pagination Scraping Master <span class="task-time">3 hours</span></h3>
+                
+                <div class="section">
+                    <h4>🎯 What To Do:</h4>
+                    <p>Create <code>pagination_scraper.py</code> that scrapes a multi-page site:</p>
+                    <ul>
+                        <li>Scrape a site with pagination (use quotes.toscrape.com or books.toscrape.com)</li>
+                        <li>Detect pagination: next button, page numbers, infinite scroll</li>
+                        <li>Loop through all pages automatically</li>
+                        <li>Extract data from each page: title, price, rating, availability</li>
+                        <li>Handle different pagination patterns (query params, URL paths, POST requests)</li>
+                        <li>Add delays between requests (time.sleep) to avoid rate limiting</li>
+                        <li>Implement retry logic for failed requests</li>
+                        <li>Save all data to CSV with progress tracking</li>
+                    </ul>
+                </div>
+
+                <div class="section">
+                    <h4>📚 What You Learn:</h4>
+                    <p>Real scraping involves pagination. You'll learn to detect patterns, loop through pages, handle errors, and build robust scrapers that don't break on edge cases.</p>
+                </div>
+
+                <div class="section">
+                    <h4>🎮 Fun Activity:</h4>
+                    <p>Race against time: scrape 100 pages as fast as possible while staying under rate limits. Track your speed (pages/minute) and optimize your delays.</p>
+                </div>
+
+                <div class="section">
+                    <h4>✅ Expected Output:</h4>
+                    <p>CSV with 500+ items from multiple pages, console showing "Page 1/50 scraped... Page 2/50 scraped..." with progress bar or percentage.</p>
+                </div>
+
+                <div class="youtube-queries">
+                    <h4>🔍 YouTube Search Queries:</h4>
+                    <code>Python web scraping pagination</code>
+                    <code>BeautifulSoup pagination tutorial</code>
+                    <code>Python scraping multiple pages</code>
+                    <code>Web scraping retry logic Python</code>
+                </div>
+
+                <div class="proof">
+                    <h4>📸 Proof of Completion:</h4>
+                    <p>Screenshot of console output + CSV file + code to <a href="https://wa.me/923461115757" class="whatsapp-link" target="_blank">WhatsApp</a></p>
+                </div>
+            </div>
+
+            <div class="task">
+                <h3>Task 2.2: Amazon-Style Bulk Scraping <span class="task-time">4 hours</span></h3>
+                
+                <div class="section">
+                    <h4>🎯 What To Do:</h4>
+                    <p>Create <code>amazon_scraper.py</code> (use Amazon or a similar e-commerce site):</p>
+                    <ul>
+                        <li>Scrape product listings from search results</li>
+                        <li>Extract: title, price, rating, review count, availability, image URL, product URL</li>
+                        <li>Handle dynamic content (use Selenium or requests-html)</li>
+                        <li>Rotate user agents to avoid detection</li>
+                        <li>Add random delays between requests (1-3 seconds)</li>
+                        <li>Handle CAPTCHA detection (stop and alert if detected)</li>
+                        <li>Scrape multiple search queries (read from a list)</li>
+                        <li>Save to structured JSON with metadata (scrape time, query, page number)</li>
+                        <li>Implement error logging to a separate file</li>
+                    </ul>
+                </div>
+
+                <div class="section">
+                    <h4>📚 What You Learn:</h4>
+                    <p>E-commerce scraping is complex: anti-bot measures, dynamic content, rate limiting. You'll learn stealth techniques, error handling, and how to build production-grade scrapers.</p>
+                </div>
+
+                <div class="section">
+                    <h4>🎮 Fun Activity:</h4>
+                    <p>Build a price tracker: scrape 20 products, save prices with timestamps, run it multiple times, detect price changes, and alert when prices drop.</p>
+                </div>
+
+                <div class="section">
+                    <h4>✅ Expected Output:</h4>
+                    <p>JSON file with 100+ products from multiple searches, each with complete data. Error log showing any failed requests. Console showing progress and user-agent rotation.</p>
+                </div>
+
+                <div class="youtube-queries">
+                    <h4>🔍 YouTube Search Queries:</h4>
+                    <code>Python Amazon scraping tutorial</code>
+                    <code>Selenium web scraping Python</code>
+                    <code>Python user agent rotation</code>
+                    <code>Web scraping anti-detection techniques</code>
+                </div>
+
+                <div class="proof">
+                    <h4>📸 Proof of Completion:</h4>
+                    <p>JSON file + error log + screenshots + code to <a href="https://wa.me/923461115757" class="whatsapp-link" target="_blank">WhatsApp</a></p>
+                </div>
+            </div>
+
+            <div class="task">
+                <h3>Task 2.3: Data Cleaning & Deduplication Pipeline <span class="task-time">2.5 hours</span></h3>
+                
+                <div class="section">
+                    <h4>🎯 What To Do:</h4>
+                    <p>Create <code>data_pipeline.py</code> that processes scraped data:</p>
+                    <ul>
+                        <li>Load messy scraped data (JSON or CSV with duplicates, missing fields, bad formatting)</li>
+                        <li>Clean text: strip whitespace, remove special characters, normalize case</li>
+                        <li>Handle missing values: fill with defaults or remove rows</li>
+                        <li>Deduplicate based on multiple fields (fuzzy matching for similar titles)</li>
+                        <li>Validate data: check price is numeric, URLs are valid, dates are proper format</li>
+                        <li>Transform data: convert currencies, parse dates, extract categories</li>
+                        <li>Generate data quality report: % complete, % duplicates, field coverage</li>
+                        <li>Export clean data in multiple formats (CSV, JSON, Excel)</li>
+                    </ul>
+                </div>
+
+                <div class="section">
+                    <h4>📚 What You Learn:</h4>
+                    <p>Raw scraped data is always messy. You'll build a reusable pipeline that cleans, validates, and transforms data. This is essential for any automation workflow.</p>
+                </div>
+
+                <div class="section">
+                    <h4>🎮 Fun Activity:</h4>
+                    <p>Create intentionally terrible data (duplicates, typos, missing fields, wrong types) and watch your pipeline clean it. Aim for 100% data quality score.</p>
+                </div>
+
+                <div class="section">
+                    <h4>✅ Expected Output:</h4>
+                    <p>Before/after comparison showing data quality improvements. Report: "Input: 1000 rows, 45% duplicates, 30% missing fields → Output: 550 clean rows, 0% duplicates, 100% complete"</p>
+                </div>
+
+                <div class="youtube-queries">
+                    <h4>🔍 YouTube Search Queries:</h4>
+                    <code>Python data cleaning tutorial</code>
+                    <code>Python pandas data validation</code>
+                    <code>Python fuzzy string matching</code>
+                    <code>Data quality pipeline Python</code>
+                </div>
+
+                <div class="proof">
+                    <h4>📸 Proof of Completion:</h4>
+                    <p>Before/after data files + quality report + code to <a href="https://wa.me/923461115757" class="whatsapp-link" target="_blank">WhatsApp</a></p>
+                </div>
+            </div>
+
+            <div class="task">
+                <h3>Task 2.4: Change Detection & Monitoring System <span class="task-time">2.5 hours</span></h3>
+                
+                <div class="section">
+                    <h4>🎯 What To Do:</h4>
+                    <p>Create <code>change_detector.py</code> that monitors websites for changes:</p>
+                    <ul>
+                        <li>Scrape a target page and save a snapshot (HTML or specific elements)</li>
+                        <li>On subsequent runs, compare new scrape with previous snapshot</li>
+                        <li>Detect changes: text changes, new elements, removed elements, price changes</li>
+                        <li>Calculate diff percentage (how much changed)</li>
+                        <li>Log all changes with timestamps to a JSON file</li>
+                        <li>Send alerts when changes detected (print to console or save to alert file)</li>
+                        <li>Track change history over multiple runs</li>
+                        <li>Add scheduling capability (run every X minutes using a loop)</li>
+                    </ul>
+                </div>
+
+                <div class="section">
+                    <h4>📚 What You Learn:</h4>
+                    <p>Change detection is crucial for monitoring competitors, tracking prices, detecting content updates. You'll learn diffing algorithms, state management, and monitoring patterns.</p>
+                </div>
+
+                <div class="section">
+                    <h4>🎮 Fun Activity:</h4>
+                    <p>Monitor a product page for price changes. Run every 5 minutes for an hour. Create a timeline showing when prices changed and by how much.</p>
+                </div>
+
+                <div class="section">
+                    <h4>✅ Expected Output:</h4>
+                    <p>Change log JSON showing timestamps and detected changes. Console output: "Run #1: No changes | Run #2: Price changed from $99 to $89 (10% decrease) | Run #3: New review added"</p>
+                </div>
+
+                <div class="youtube-queries">
+                    <h4>🔍 YouTube Search Queries:</h4>
+                    <code>Python website change detection</code>
+                    <code>Python diff comparison</code>
+                    <code>Python monitoring automation</code>
+                    <code>Python scheduled tasks</code>
+                </div>
+
+                <div class="proof">
+                    <h4>📸 Proof of Completion:</h4>
+                    <p>Change log file + screenshots of multiple runs + code to <a href="https://wa.me/923461115757" class="whatsapp-link" target="_blank">WhatsApp</a></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- DAY 3 -->
+        <div class="day">
+            <div class="day-header">
+                <h2>📅 Day 3: Backend APIs, Webhooks & Automation Workflows</h2>
+                <p>Build production-grade APIs, webhook handlers, and automated workflows</p>
+            </div>
+
+            <div class="task">
+                <h3>Task 3.1: Advanced Flask API with Middleware <span class="task-time">3 hours</span></h3>
+                
+                <div class="section">
+                    <h4>🎯 What To Do:</h4>
+                    <p>Create <code>advanced_api.py</code> with:</p>
+                    <ul>
+                        <li>RESTful API with CRUD operations (Create, Read, Update, Delete)</li>
+                        <li>Request validation using schemas or decorators</li>
+                        <li>Authentication middleware (API key in headers)</li>
+                        <li>Rate limiting (max 10 requests per minute per IP)</li>
+                        <li>CORS handling for cross-origin requests</li>
+                        <li>Request logging middleware (log every request with timestamp, IP, endpoint)</li>
+                        <li>Error handling middleware (catch all errors, return proper JSON)</li>
+                        <li>Response formatting (consistent JSON structure with status, data, message)</li>
+                        <li>API documentation endpoint (/docs) listing all routes</li>
+                    </ul>
+                </div>
+
+                <div class="section">
+                    <h4>📚 What You Learn:</h4>
+                    <p>Production APIs need security, validation, rate limiting, and proper error handling. Middleware is how you add cross-cutting concerns. This is how real APIs are built.</p>
+                </div>
+
+                <div class="section">
+                    <h4>🎮 Fun Activity:</h4>
+                    <p>Build a "Product Inventory API" with authentication. Try to break it by sending bad data, missing auth, too many requests. Watch your middleware catch everything.</p>
+                </div>
+
+                <div class="section">
+                    <h4>✅ Expected Output:</h4>
+                    <p>API running with all middleware active. Test with curl showing: valid request succeeds, missing API key returns 401, rate limit returns 429, bad data returns 400 with validation errors.</p>
+                </div>
+
+                <div class="youtube-queries">
+                    <h4>🔍 YouTube Search Queries:</h4>
+                    <code>Flask middleware tutorial</code>
+                    <code>Flask authentication API key</code>
+                    <code>Flask rate limiting</code>
+                    <code>Flask error handling</code>
+                </div>
+
+                <div class="proof">
+                    <h4>📸 Proof of Completion:</h4>
+                    <p>Screenshots of curl tests + logs showing middleware in action + code to <a href="https://wa.me/923461115757" class="whatsapp-link" target="_blank">WhatsApp</a></p>
+                </div>
+            </div>
+
+            <div class="task">
+                <h3>Task 3.2: Webhook Receiver & Parser Chain <span class="task-time">3 hours</span></h3>
+                
+                <div class="section">
+                    <h4>🎯 What To Do:</h4>
+                    <p>Create <code>webhook_handler.py</code> Flask app that:</p>
+                    <ul>
+                        <li>Receives webhook POST requests at /webhook endpoint</li>
+                        <li>Validates webhook signature (HMAC verification)</li>
+                        <li>Parses different webhook formats (JSON, form-data, XML)</li>
+                        <li>Extracts data using parser chain (multiple parsers in sequence)</li>
+                        <li>Transforms data (map fields, convert types, enrich with external data)</li>
+                        <li>Stores processed webhooks in JSON file with timestamps</li>
+                        <li>Triggers actions based on webhook content (send to another API, save to file, etc.)</li>
+                        <li>Returns proper webhook response (200 OK with receipt confirmation)</li>
+                        <li>Implements retry queue for failed processing</li>
+                    </ul>
+                </div>
+
+                <div class="section">
+                    <h4>📚 What You Learn:</h4>
+                    <p>Webhooks are how systems communicate in real-time. You'll learn to receive, validate, parse, and process webhooks - essential for automation workflows and integrations.</p>
+                </div>
+
+                <div class="section">
+                    <h4>🎮 Fun Activity:</h4>
+                    <p>Connect your webhook to a test service (webhook.site or requestbin), send test webhooks, watch them get processed through your parser chain, and see the transformed output.</p>
+                </div>
+
+                <div class="section">
+                    <h4>✅ Expected Output:</h4>
+                    <p>Webhook receiver running, test with curl sending different payloads, see parsed and transformed data saved to file. Console showing: "Webhook received → Validated → Parsed → Transformed → Saved"</p>
+                </div>
+
+                <div class="youtube-queries">
+                    <h4>🔍 YouTube Search Queries:</h4>
+                    <code>Flask webhook tutorial</code>
+                    <code>Python webhook handler</code>
+                    <code>HMAC signature verification Python</code>
+                    <code>Webhook processing pipeline</code>
+                </div>
+
+                <div class="proof">
+                    <h4>📸 Proof of Completion:</h4>
+                    <p>Screenshots of webhook tests + processed data file + code to <a href="https://wa.me/923461115757" class="whatsapp-link" target="_blank">WhatsApp</a></p>
+                </div>
+            </div>
+
+            <div class="task">
+                <h3>Task 3.3: Scheduled Automation with APScheduler <span class="task-time">3 hours</span></h3>
+                
+                <div class="section">
+                    <h4>🎯 What To Do:</h4>
+                    <p>Create <code>scheduler_app.py</code> that:</p>
+                    <ul>
+                        <li>Uses APScheduler to run tasks on schedule</li>
+                        <li>Cron-style scheduling (every hour, daily at 9am, every Monday, etc.)</li>
+                        <li>Interval scheduling (every 5 minutes, every 30 seconds)</li>
+                        <li>One-time scheduled tasks (run once at specific time)</li>
+                        <li>Task queue with priority levels</li>
+                        <li>Task status tracking (pending, running, completed, failed)</li>
+                        <li>Logging all task executions with results</li>
+                        <li>API endpoints to add/remove/list scheduled tasks</li>
+                        <li>Graceful shutdown handling</li>
+                    </ul>
+                </div>
+
+                <div class="section">
+                    <h4>📚 What You Learn:</h4>
+                    <p>Scheduled automation is the backbone of workflows. You'll learn to run tasks automatically, manage task queues, and build self-running systems. This is how production automation works.</p>
+                </div>
+
+                <div class="section">
+                    <h4>🎮 Fun Activity:</h4>
+                    <p>Build a "Daily Report Generator" that scrapes data every hour, processes it, and generates a summary report at 6pm daily. Watch it run automatically.</p>
+                </div>
+
+                <div class="section">
+                    <h4>✅ Expected Output:</h4>
+                    <p>Scheduler running with multiple tasks. Console showing: "Task 'scraper' scheduled for every 5 minutes | Task 'report' scheduled for 18:00 daily | Next run in 4m 32s"</p>
+                </div>
+
+                <div class="youtube-queries">
+                    <h4>🔍 YouTube Search Queries:</h4>
+                    <code>Python APScheduler tutorial</code>
+                    <code>Python task scheduling</code>
+                    <code>Python cron jobs</code>
+                    <code>Flask background tasks</code>
+                </div>
+
+                <div class="proof">
+                    <h4>📸 Proof of Completion:</h4>
+                    <p>Screenshots of scheduler running + task logs + code to <a href="https://wa.me/923461115757" class="whatsapp-link" target="_blank">WhatsApp</a></p>
+                </div>
+            </div>
+
+            <div class="task">
+                <h3>Task 3.4: External API Integration & Error Handling <span class="task-time">3 hours</span></h3>
+                
+                <div class="section">
+                    <h4>🎯 What To Do:</h4>
+                    <p>Create <code>api_integrator.py</code> that:</p>
+                    <ul>
+                        <li>Calls external APIs using requests library (GET, POST, PUT, DELETE)</li>
+                        <li>Handles authentication (API keys, Bearer tokens, OAuth)</li>
+                        <li>Parses API responses (JSON, XML, text)</li>
+                        <li>Implements retry logic with exponential backoff</li>
+                        <li>Handles rate limits (429 responses, wait and retry)</li>
+                        <li>Timeout handling (don't wait forever)</li>
+                        <li>Error handling for all HTTP status codes (400, 401, 403, 404, 500, 502, 503)</li>
+                        <li>Logs all API calls with request/response details</li>
+                        <li>Chains multiple API calls (use output of one as input to another)</li>
+                    </ul>
+                </div>
+
+                <div class="section">
+                    <h4>📚 What You Learn:</h4>
+                    <p>APIs are how systems talk. You'll learn to integrate with any API, handle errors gracefully, and build resilient integrations. Essential for automation workflows.</p>
+                </div>
+
+                <div class="section">
+                    <h4>🎮 Fun Activity:</h4>
+                    <p>Build a weather + news aggregator: call weather API for forecast, news API for headlines, combine data, and generate a daily briefing JSON.</p>
+                </div>
+
+                <div class="section">
+                    <h4>✅ Expected Output:</h4>
+                    <p>Script that calls 3+ different APIs, handles errors, retries failed requests, and produces combined output. Logs showing retry attempts and error handling.</p>
+                </div>
+
+                <div class="youtube-queries">
+                    <h4>🔍 YouTube Search Queries:</h4>
+                    <code>Python requests library tutorial</code>
+                    <code>Python API integration</code>
+                    <code>Python retry logic exponential backoff</code>
+                    <code>Python API error handling</code>
+                </div>
+
+                <div class="proof">
+                    <h4>📸 Proof of Completion:</h4>
+                    <p>API call logs + output data + code to <a href="https://wa.me/923461115757" class="whatsapp-link" target="_blank">WhatsApp</a></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- DAY 4 -->
+        <div class="day">
+            <div class="day-header">
+                <h2>📅 Day 4: Docker, Containers & Multi-Language Programming</h2>
+                <p>Master containerization, Node.js, Go basics, and cross-language development</p>
+            </div>
+
+            <div class="task">
+                <h3>Task 4.1: Docker Fundamentals & Containerization <span class="task-time">3 hours</span></h3>
+                
+                <div class="section">
+                    <h4>🎯 What To Do:</h4>
+                    <ul>
+                        <li>Install Docker on your system</li>
+                        <li>Create a Dockerfile for a Python Flask app</li>
+                        <li>Build Docker image: <code>docker build -t my-flask-app .</code></li>
+                        <li>Run container: <code>docker run -p 5000:5000 my-flask-app</code></li>
+                        <li>Create docker-compose.yml with multiple services (Flask app + Redis)</li>
+                        <li>Use environment variables in Docker</li>
+                        <li>Mount volumes for persistent data</li>
+                        <li>View logs: <code>docker logs container_name</code></li>
+                        <li>Execute commands in running container: <code>docker exec -it container_name bash</code></li>
+                        <li>Push image to Docker Hub</li>
+                    </ul>
+                </div>
+
+                <div class="section">
+                    <h4>📚 What You Learn:</h4>
+                    <p>Docker is how modern apps are deployed. Containers ensure your app runs the same everywhere. You'll learn to containerize apps, manage dependencies, and deploy consistently.</p>
+                </div>
+
+                <div class="section">
+                    <h4>🎮 Fun Activity:</h4>
+                    <p>Containerize your scraper from Day 2. Run it in Docker, mount a volume for output data, and watch it scrape from inside the container.</p>
+                </div>
+
+                <div class="section">
+                    <h4>✅ Expected Output:</h4>
+                    <p>Running Docker container serving Flask app, docker-compose with multiple services, Dockerfile and docker-compose.yml files, screenshot of <code>docker ps</code> showing running containers.</p>
+                </div>
+
+                <div class="youtube-queries">
+                    <h4>🔍 YouTube Search Queries:</h4>
+                    <code>Docker tutorial for beginners</code>
+                    <code>Dockerfile Python Flask</code>
+                    <code>Docker compose tutorial</code>
+                    <code>Docker volumes explained</code>
+                </div>
+
+                <div class="proof">
+                    <h4>📸 Proof of Completion:</h4>
+                    <p>Screenshots of running containers + Dockerfile + docker-compose.yml + code to <a href="https://wa.me/923461115757" class="whatsapp-link" target="_blank">WhatsApp</a></p>
+                </div>
+            </div>
+
+            <div class="task">
+                <h3>Task 4.2: Node.js & npm Basics <span class="task-time">2.5 hours</span></h3>
+                
+                <div class="section">
+                    <h4>🎯 What To Do:</h4>
+                    <ul>
+                        <li>Install Node.js and npm</li>
+                        <li>Create package.json: <code>npm init</code></li>
+                        <li>Install packages: <code>npm install express axios cheerio</code></li>
+                        <li>Create a simple Express.js server with routes</li>
+                        <li>Make HTTP requests using axios</li>
+                        <li>Parse HTML using cheerio (like BeautifulSoup)</li>
+                        <li>Read/write JSON files using fs module</li>
+                        <li>Use async/await for asynchronous operations</li>
+                        <li>Create npm scripts in package.json</li>
+                    </ul>
+                </div>
+
+                <div class="section">
+                    <h4>📚 What You Learn:</h4>
+                    <p>Node.js is essential for modern web development and automation. npm is the largest package ecosystem. You'll learn JavaScript async patterns and how to build Node.js tools.</p>
+                </div>
+
+                <div class="section">
+                    <h4>🎮 Fun Activity:</h4>
+                    <p>Build a Node.js scraper that fetches data from an API, processes it, and saves to JSON. Compare the code with your Python scraper - see the differences.</p>
+                </div>
+
+                <div class="section">
+                    <h4>✅ Expected Output:</h4>
+                    <p>Express server running on port 3000, package.json with dependencies, Node.js script that scrapes and saves data, console showing async operations completing.</p>
+                </div>
+
+                <div class="youtube-queries">
+                    <h4>🔍 YouTube Search Queries:</h4>
+                    <code>Node.js tutorial for beginners</code>
+                    <code>Express.js crash course</code>
+                    <code>Node.js async await tutorial</code>
+                    <code>npm package management</code>
+                </div>
+
+                <div class="proof">
+                    <h4>📸 Proof of Completion:</h4>
+                    <p>Screenshots of Node server running + package.json + code to <a href="https://wa.me/923461115757" class="whatsapp-link" target="_blank">WhatsApp</a></p>
+                </div>
+            </div>
+
+            <div class="task">
+                <h3>Task 4.3: Go Installation & Python-to-Go Translation <span class="task-time">4 hours</span></h3>
+                
+                <div class="section">
+                    <h4>🎯 What To Do:</h4>
+                    <ul>
+                        <li>Install Go: download from golang.org and set up GOPATH</li>
+                        <li>Learn Go basics: variables, types, functions, structs, slices, maps</li>
+                        <li>Understand Go's unique features: goroutines, channels, defer, error handling</li>
+                        <li>Take one of your Python scripts (like the CSV processor or simple scraper)</li>
+                        <li>Translate it to Go line by line</li>
+                        <li>Handle differences: Python lists → Go slices, Python dicts → Go maps, Python classes → Go structs</li>
+                        <li>Implement proper error handling (Go's if err != nil pattern)</li>
+                        <li>Use Go modules: <code>go mod init</code> and <code>go get</code></li>
+                        <li>Build executable: <code>go build</code></li>
+                        <li>Compare performance: run both Python and Go versions, measure speed</li>
+                    </ul>
+                </div>
+
+                <div class="section">
+                    <h4>📚 What You Learn:</h4>
+                    <p>Go is fast, compiled, and great for backend services. Translating code teaches you language differences, type systems, and how to think in multiple languages. Go is used for high-performance automation.</p>
+                </div>
+
+                <div class="section">
+                    <h4>🎮 Fun Activity:</h4>
+                    <p>Race: process a 10MB CSV file in Python vs Go. Watch Go finish 10x faster. Feel the power of compiled languages.</p>
+                </div>
+
+                <div class="section">
+                    <h4>✅ Expected Output:</h4>
+                    <p>Both Python and Go versions of the same program, both producing identical output. Performance comparison showing execution times. Go binary executable.</p>
+                </div>
+
+                <div class="youtube-queries">
+                    <h4>🔍 YouTube Search Queries:</h4>
+                    <code>Go programming tutorial</code>
+                    <code>Golang for beginners</code>
+                    <code>Python vs Go comparison</code>
+                    <code>Go file processing tutorial</code>
+                </div>
+
+                <div class="proof">
+                    <h4>📸 Proof of Completion:</h4>
+                    <p>Both code files + performance comparison screenshot + Go binary to <a href="https://wa.me/923461115757" class="whatsapp-link" target="_blank">WhatsApp</a></p>
+                </div>
+            </div>
+
+            <div class="task">
+                <h3>Task 4.4: Rust Basics & Systems Programming <span class="task-time">2.5 hours</span></h3>
+                
+                <div class="section">
+                    <h4>🎯 What To Do:</h4>
+                    <ul>
+                        <li>Install Rust: <code>curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh</code></li>
+                        <li>Learn Rust basics: variables (let, mut), ownership, borrowing, lifetimes</li>
+                        <li>Understand Rust's memory safety without garbage collection</li>
+                        <li>Create a simple Rust program: read file, process data, write output</li>
+                        <li>Use Cargo (Rust's package manager): <code>cargo new project_name</code></li>
+                        <li>Add dependencies in Cargo.toml (like serde for JSON)</li>
+                        <li>Handle errors using Result and Option types</li>
+                        <li>Build release binary: <code>cargo build --release</code></li>
+                        <li>Compare Rust vs Python vs Go for the same task</li>
+                    </ul>
+                </div>
+
+                <div class="section">
+                    <h4>📚 What You Learn:</h4>
+                    <p>Rust is the future of systems programming: memory safe, blazingly fast, no garbage collector. Understanding Rust teaches you about memory management, ownership, and low-level programming.</p>
+                </div>
+
+                <div class="section">
+                    <h4>🎮 Fun Activity:</h4>
+                    <p>Build a file processor in Rust that reads a huge CSV, processes it, and writes output. Watch it run faster than Python and compete with Go.</p>
+                </div>
+
+                <div class="section">
+                    <h4>✅ Expected Output:</h4>
+                    <p>Rust program that compiles and runs, Cargo.toml with dependencies, release binary in target/release/, performance comparison with Python and Go.</p>
+                </div>
+
+                <div class="youtube-queries">
+                    <h4>🔍 YouTube Search Queries:</h4>
+                    <code>Rust programming tutorial</code>
+                    <code>Rust for beginners</code>
+                    <code>Rust ownership explained</code>
+                    <code>Cargo Rust tutorial</code>
+                </div>
+
+                <div class="proof">
+                    <h4>📸 Proof of Completion:</h4>
+                    <p>Rust code + Cargo.toml + binary + performance comparison to <a href="https://wa.me/923461115757" class="whatsapp-link" target="_blank">WhatsApp</a></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- DAY 5 -->
+        <div class="day">
+            <div class="day-header">
+                <h2>📅 Day 5: Databases, SQL & Data Persistence</h2>
+                <p>Master SQL, database design, and persistent data storage for automation workflows</p>
+            </div>
+
+            <div class="task">
+                <h3>Task 5.1: SQL Fundamentals & Database Design <span class="task-time">3 hours</span></h3>
+                
+                <div class="section">
+                    <h4>🎯 What To Do:</h4>
+                    <ul>
+                        <li>Install SQLite (comes with Python) or PostgreSQL</li>
+                        <li>Learn SQL basics: CREATE TABLE, INSERT, SELECT, UPDATE, DELETE</li>
+                        <li>Master SELECT queries: WHERE, ORDER BY, LIMIT, OFFSET</li>
+                        <li>Learn JOINs: INNER JOIN, LEFT JOIN, RIGHT JOIN</li>
+                        <li>Aggregate functions: COUNT, SUM, AVG, MIN, MAX, GROUP BY, HAVING</li>
+                        <li>Create indexes for performance</li>
+                        <li>Design a database schema for an e-commerce system (users, products, orders, order_items)</li>
+                        <li>Write complex queries: find top 10 customers by total spend, products never ordered, etc.</li>
+                        <li>Use transactions: BEGIN, COMMIT, ROLLBACK</li>
+                    </ul>
+                </div>
+
+                <div class="section">
+                    <h4>📚 What You Learn:</h4>
+                    <p>SQL is the language of data. Every backend system uses databases. You'll learn to design schemas, write efficient queries, and manage data persistence - essential for any automation system.</p>
+                </div>
+
+                <div class="section">
+                    <h4>🎮 Fun Activity:</h4>
+                    <p>Import your scraped product data into a database. Write queries to find: most expensive products, average price by category, products with no stock, price trends over time.</p>
+                </div>
+
+                <div class="section">
+                    <h4>✅ Expected Output:</h4>
+                    <p>Database with multiple tables, SQL file with CREATE statements and sample queries, screenshots of query results showing JOINs and aggregations working.</p>
+                </div>
+
+                <div class="youtube-queries">
+                    <h4>🔍 YouTube Search Queries:</h4>
+                    <code>SQL tutorial for beginners</code>
+                    <code>SQL joins explained</code>
+                    <code>Database design tutorial</code>
+                    <code>SQL aggregate functions</code>
+                </div>
+
+                <div class="proof">
+                    <h4>📸 Proof of Completion:</h4>
+                    <p>SQL file + query result screenshots + database schema diagram to <a href="https://wa.me/923461115757" class="whatsapp-link" target="_blank">WhatsApp</a></p>
+                </div>
+            </div>
+
+            <div class="task">
+                <h3>Task 5.2: Python Database Integration (SQLite & PostgreSQL) <span class="task-time">3 hours</span></h3>
+                
+                <div class="section">
+                    <h4>🎯 What To Do:</h4>
+                    <p>Create <code>db_manager.py</code> that:</p>
+                    <ul>
+                        <li>Connects to SQLite database using sqlite3 module</li>
+                        <li>Creates tables programmatically</li>
+                        <li>Inserts data using parameterized queries (prevent SQL injection)</li>
+                        <li>Reads data and converts to Python objects (dicts or dataclasses)</li>
+                        <li>Updates and deletes records</li>
+                        <li>Uses context managers for connection handling</li>
+                        <li>Implements a simple ORM-like interface (CRUD operations)</li>
+                        <li>Handles database errors gracefully</li>
+                        <li>Migrates data from CSV to database</li>
+                        <li>Exports database data back to CSV/JSON</li>
+                    </ul>
+                </div>
+
+                <div class="section">
+                    <h4>📚 What You Learn:</h4>
+                    <p>Connecting Python to databases is crucial for persistent storage. You'll learn safe query practices, connection management, and how to build database-backed applications.</p>
+                </div>
+
+                <div class="section">
+                    <h4>🎮 Fun Activity:</h4>
+                    <p>Take your scraped product data from Day 2, import it into SQLite, then build a query interface where you can search products by name, filter by price range, and sort by rating.</p>
+                </div>
+
+                <div class="section">
+                    <h4>✅ Expected Output:</h4>
+                    <p>Python script that creates database, imports CSV data, performs CRUD operations, and exports back to JSON. Console showing: "Imported 500 products → Updated 10 prices → Deleted 5 duplicates → Exported 495 products"</p>
+                </div>
+
+                <div class="youtube-queries">
+                    <h4>🔍 YouTube Search Queries:</h4>
+                    <code>Python SQLite tutorial</code>
+                    <code>Python database connection</code>
+                    <code>Python SQL injection prevention</code>
+                    <code>Python ORM basics</code>
+                </div>
+
+                <div class="proof">
+                    <h4>📸 Proof of Completion:</h4>
+                    <p>Database file + Python code + screenshots of operations to <a href="https://wa.me/923461115757" class="whatsapp-link" target="_blank">WhatsApp</a></p>
+                </div>
+            </div>
+
+            <div class="task">
+                <h3>Task 5.3: Flask + Database - Full CRUD API <span class="task-time">3 hours</span></h3>
+                
+                <div class="section">
+                    <h4>🎯 What To Do:</h4>
+                    <p>Create <code>flask_db_api.py</code> combining Flask and database:</p>
+                    <ul>
+                        <li>Flask API with SQLite backend</li>
+                        <li>GET /api/products - list all products with pagination</li>
+                        <li>GET /api/products/:id - get single product</li>
+                        <li>POST /api/products - create new product</li>
+                        <li>PUT /api/products/:id - update product</li>
+                        <li>DELETE /api/products/:id - delete product</li>
+                        <li>GET /api/products/search?q=keyword - search products</li>
+                        <li>Validate input data before inserting</li>
+                        <li>Return proper error messages for invalid data</li>
+                        <li>Add database connection pooling</li>
+                    </ul>
+                </div>
+
+                <div class="section">
+                    <h4>📚 What You Learn:</h4>
+                    <p>This combines everything: Flask routing, database operations, validation, error handling. This is how real backend APIs are built - with persistent storage and proper data management.</p>
+                </div>
+
+                <div class="section">
+                    <h4>🎮 Fun Activity:</h4>
+                    <p>Build a complete product management system. Use curl or Postman to add products, search them, update prices, delete old ones. Watch your database grow and change in real-time.</p>
+                </div>
+
+                <div class="section">
+                    <h4>✅ Expected Output:</h4>
+                    <p>Full REST API with database backend, test all endpoints with curl, show pagination working, search returning filtered results, database persisting data across server restarts.</p>
+                </div>
+
+                <div class="youtube-queries">
+                    <h4>🔍 YouTube Search Queries:</h4>
+                    <code>Flask SQLite REST API</code>
+                    <code>Flask database CRUD tutorial</code>
+                    <code>Flask API with database</code>
+                    <code>REST API best practices</code>
+                </div>
+
+                <div class="proof">
+                    <h4>📸 Proof of Completion:</h4>
+                    <p>API code + database file + curl test screenshots to <a href="https://wa.me/923461115757" class="whatsapp-link" target="_blank">WhatsApp</a></p>
+                </div>
+            </div>
+
+            <div class="task">
+                <h3>Task 5.4: Data Persistence Patterns & Caching <span class="task-time">3 hours</span></h3>
+                
+                <div class="section">
+                    <h4>🎯 What To Do:</h4>
+                    <p>Create <code>persistence_patterns.py</code> demonstrating:</p>
+                    <ul>
+                        <li>File-based caching (save API responses to avoid re-fetching)</li>
+                        <li>In-memory caching using dictionaries with TTL (time-to-live)</li>
+                        <li>Redis caching (install Redis, use redis-py library)</li>
+                        <li>Cache invalidation strategies (time-based, event-based)</li>
+                        <li>Database connection pooling for performance</li>
+                        <li>Write-through vs write-back caching</li>
+                        <li>Implement a cache decorator for functions</li>
+                        <li>Compare performance: no cache vs file cache vs Redis cache</li>
+                    </ul>
+                </div>
+
+                <div class="section">
+                    <h4>📚 What You Learn:</h4>
+                    <p>Caching is critical for performance. You'll learn when to cache, how to invalidate, and different caching strategies. This makes automation workflows 10x faster.</p>
+                </div>
+
+                <div class="section">
+                    <h4>🎮 Fun Activity:</h4>
+                    <p>Build a cached scraper: first run takes 30 seconds, second run (from cache) takes 0.1 seconds. Watch the speed difference. Implement cache expiry and see it refresh.</p>
+                </div>
+
+                <div class="section">
+                    <h4>✅ Expected Output:</h4>
+                    <p>Script showing performance comparison: "No cache: 30.2s | File cache: 0.3s | Redis cache: 0.05s". Cache decorator that can wrap any function.</p>
+                </div>
+
+                <div class="youtube-queries">
+                    <h4>🔍 YouTube Search Queries:</h4>
+                    <code>Python caching tutorial</code>
+                    <code>Redis Python tutorial</code>
+                    <code>Python cache decorator</code>
+                    <code>Caching strategies explained</code>
+                </div>
+
+                <div class="proof">
+                    <h4>📸 Proof of Completion:</h4>
+                    <p>Performance comparison screenshots + code to <a href="https://wa.me/923461115757" class="whatsapp-link" target="_blank">WhatsApp</a></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- DAY 6 -->
+        <div class="day">
+            <div class="day-header">
+                <h2>📅 Day 6: HTTP, Logging, Debugging & LeetCode Challenge</h2>
+                <p>Master HTTP protocols, production logging, debugging techniques, and algorithmic thinking</p>
+            </div>
+
+            <div class="task">
+                <h3>Task 6.1: HTTP Protocol Deep Dive <span class="task-time">2.5 hours</span></h3>
+                
+                <div class="section">
+                    <h4>🎯 What To Do:</h4>
+                    <p>Create <code>http_master.py</code> that demonstrates:</p>
+                    <ul>
+                        <li>All HTTP methods: GET, POST, PUT, PATCH, DELETE, HEAD, OPTIONS</li>
+                        <li>HTTP headers: Content-Type, Authorization, User-Agent, Accept, Cache-Control</li>
+                        <li>Status codes: understand 1xx, 2xx, 3xx, 4xx, 5xx categories</li>
+                        <li>Request/response cycle visualization</li>
+                        <li>Query parameters vs path parameters vs body data</li>
+                        <li>Form data vs JSON vs multipart/form-data</li>
+                        <li>Cookies and sessions</li>
+                        <li>CORS (Cross-Origin Resource Sharing)</li>
+                        <li>Build a test client that sends all types of requests</li>
+                    </ul>
+                </div>
+
+                <div class="section">
+                    <h4>📚 What You Learn:</h4>
+                    <p>HTTP is the foundation of the web and APIs. Understanding headers, methods, and status codes is essential for backend development, API integration, and debugging network issues.</p>
+                </div>
+
+                <div class="section">
+                    <h4>🎮 Fun Activity:</h4>
+                    <p>Build an HTTP inspector: send requests to httpbin.org and analyze the responses. See how different headers affect the response. Test authentication, redirects, and error codes.</p>
+                </div>
+
+                <div class="section">
+                    <h4>✅ Expected Output:</h4>
+                    <p>Script that demonstrates all HTTP methods with proper headers, handles all status code ranges, shows request/response details for each type.</p>
+                </div>
+
+                <div class="youtube-queries">
+                    <h4>🔍 YouTube Search Queries:</h4>
+                    <code>HTTP protocol explained</code>
+                    <code>HTTP methods tutorial</code>
+                    <code>HTTP headers explained</code>
+                    <code>HTTP status codes guide</code>
+                </div>
+
+                <div class="proof">
+                    <h4>📸 Proof of Completion:</h4>
+                    <p>Code + request/response logs to <a href="https://wa.me/923461115757" class="whatsapp-link" target="_blank">WhatsApp</a></p>
+                </div>
+            </div>
+
+            <div class="task">
+                <h3>Task 6.2: Production Logging & Monitoring <span class="task-time">3 hours</span></h3>
+                
+                <div class="section">
+                    <h4>🎯 What To Do:</h4>
+                    <p>Create <code>logging_system.py</code> with:</p>
+                    <ul>
+                        <li>Python logging module setup with multiple handlers</li>
+                        <li>Log levels: DEBUG, INFO, WARNING, ERROR, CRITICAL</li>
+                        <li>File logging with rotation (max size, backup count)</li>
+                        <li>Console logging with colored output</li>
+                        <li>Structured logging (JSON format for parsing)</li>
+                        <li>Context logging (add request ID, user ID to all logs)</li>
+                        <li>Error tracking with stack traces</li>
+                        <li>Performance logging (execution time, memory usage)</li>
+                        <li>Log aggregation (combine logs from multiple sources)</li>
+                        <li>Build a log viewer/parser that analyzes log files</li>
+                    </ul>
+                </div>
+
+                <div class="section">
+                    <h4>📚 What You Learn:</h4>
+                    <p>Logging is how you debug production systems. You'll learn to log effectively, structure logs for analysis, and build monitoring systems. Essential for maintaining automation workflows.</p>
+                </div>
+
+                <div class="section">
+                    <h4>🎮 Fun Activity:</h4>
+                    <p>Add logging to your scraper from Day 2. Run it and watch logs show: "Started scraping | Page 1 fetched (0.5s) | 20 items extracted | ERROR: timeout on page 5 | Retrying... | Completed: 100 items in 45s"</p>
+                </div>
+
+                <div class="section">
+                    <h4>✅ Expected Output:</h4>
+                    <p>Logging system with multiple outputs, log files with rotation, colored console output, JSON structured logs, log parser showing statistics (errors per hour, slowest operations).</p>
+                </div>
+
+                <div class="youtube-queries">
+                    <h4>🔍 YouTube Search Queries:</h4>
+                    <code>Python logging tutorial</code>
+                    <code>Python logging best practices</code>
+                    <code>Structured logging Python</code>
+                    <code>Log rotation Python</code>
+                </div>
+
+                <div class="proof">
+                    <h4>📸 Proof of Completion:</h4>
+                    <p>Log files + parser output + code to <a href="https://wa.me/923461115757" class="whatsapp-link" target="_blank">WhatsApp</a></p>
+                </div>
+            </div>
+
+            <div class="task">
+                <h3>Task 6.3: Debugging Techniques & Tools <span class="task-time">2.5 hours</span></h3>
+                
+                <div class="section">
+                    <h4>🎯 What To Do:</h4>
+                    <ul>
+                        <li>Learn Python debugger (pdb): set breakpoints, step through code, inspect variables</li>
+                        <li>Use print debugging effectively (strategic placement, formatted output)</li>
+                        <li>Debug with IDE tools (VS Code debugger, PyCharm debugger)</li>
+                        <li>Profile code performance using cProfile and line_profiler</li>
+                        <li>Memory profiling with memory_profiler</li>
+                        <li>Find bottlenecks in slow code</li>
+                        <li>Debug network requests (inspect headers, payloads, responses)</li>
+                        <li>Handle exceptions properly (try/except/finally, custom exceptions)</li>
+                        <li>Create a buggy program and fix it using debugging tools</li>
+                    </ul>
+                </div>
+
+                <div class="section">
+                    <h4>📚 What You Learn:</h4>
+                    <p>Debugging is 50% of programming. You'll learn to find bugs fast, profile performance, and optimize code. These skills separate good developers from great ones.</p>
+                </div>
+
+                <div class="section">
+                    <h4>🎮 Fun Activity:</h4>
+                    <p>Take a slow, buggy script (intentionally create one with logic errors and performance issues). Use profiling to find the slowest parts, use pdb to find the bugs, fix everything.</p>
+                </div>
+
+                <div class="section">
+                    <h4>✅ Expected Output:</h4>
+                    <p>Before/after performance comparison, profiling output showing bottlenecks, debugger session screenshots, fixed code running correctly and faster.</p>
+                </div>
+
+                <div class="youtube-queries">
+                    <h4>🔍 YouTube Search Queries:</h4>
+                    <code>Python debugging tutorial pdb</code>
+                    <code>Python profiling performance</code>
+                    <code>VS Code Python debugging</code>
+                    <code>Python exception handling</code>
+                </div>
+
+                <div class="proof">
+                    <h4>📸 Proof of Completion:</h4>
+                    <p>Profiling output + debugger screenshots + fixed code to <a href="https://wa.me/923461115757" class="whatsapp-link" target="_blank">WhatsApp</a></p>
+                </div>
+            </div>
+
+            <div class="task">
+                <h3>Task 6.4: LeetCode Challenge - Two Sum & Three Sum <span class="task-time">4 hours</span></h3>
+                
+                <div class="section">
+                    <h4>🎯 What To Do:</h4>
+                    <ul>
+                        <li>Go to LeetCode.com and create an account</li>
+                        <li>Solve "Two Sum" problem (Easy): given array and target, find two numbers that add up to target</li>
+                        <li>Implement brute force solution first (O(n²))</li>
+                        <li>Optimize using hash map (O(n))</li>
+                        <li>Solve "Three Sum" problem (Medium): find all unique triplets that sum to zero</li>
+                        <li>Handle edge cases: empty array, duplicates, negative numbers</li>
+                        <li>Write test cases for your solutions</li>
+                        <li>Analyze time and space complexity</li>
+                        <li>Submit on LeetCode and get accepted</li>
+                        <li>Explain your solution in comments</li>
+                    </ul>
+                </div>
+
+                <div class="section">
+                    <h4>📚 What You Learn:</h4>
+                    <p>Algorithm thinking is crucial for optimization. You'll learn to analyze complexity, optimize solutions, and think through edge cases. This improves your problem-solving for automation challenges.</p>
+                </div>
+
+                <div class="section">
+                    <h4>🎮 Fun Activity:</h4>
+                    <p>Race against the clock: solve Two Sum in under 30 minutes. Then tackle Three Sum. Feel the satisfaction when LeetCode shows "Accepted" in green.</p>
+                </div>
+
+                <div class="section">
+                    <h4>✅ Expected Output:</h4>
+                    <p>Both solutions submitted and accepted on LeetCode, code with detailed comments explaining approach, test cases showing edge cases handled, complexity analysis documented.</p>
+                </div>
+
+                <div class="youtube-queries">
+                    <h4>🔍 YouTube Search Queries:</h4>
+                    <code>Two Sum LeetCode solution explained</code>
+                    <code>Three Sum LeetCode solution</code>
+                    <code>Hash map algorithm tutorial</code>
+                    <code>Time complexity analysis</code>
+                </div>
+
+                <div class="proof">
+                    <h4>📸 Proof of Completion:</h4>
+                    <p>LeetCode acceptance screenshots + your code with comments + complexity analysis to <a href="https://wa.me/923461115757" class="whatsapp-link" target="_blank">WhatsApp</a></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- DAY 7 -->
+        <div class="day">
+            <div class="day-header">
+                <h2>📅 Day 7: Final Project - Complete Automation Dashboard</h2>
+                <p>Build a full-stack automation dashboard combining everything you've learned</p>
+            </div>
+
+            <div class="task">
+                <h3>Task 7.1: Design & Plan Your Dashboard <span class="task-time">2 hours</span></h3>
+                
+                <div class="section">
+                    <h4>🎯 What To Do:</h4>
+                    <ul>
+                        <li>Design a dashboard that shows automation tasks and their status</li>
+                        <li>Plan features: task list, task details, add new task, run task, view logs, statistics</li>
+                        <li>Sketch UI layout (can be on paper or digital)</li>
+                        <li>Design database schema: tasks table (id, name, type, schedule, status, last_run, next_run)</li>
+                        <li>Plan API endpoints: GET /tasks, POST /tasks, GET /tasks/:id, PUT /tasks/:id/run, GET /logs</li>
+                        <li>Choose tech stack: Flask backend, SQLite database, HTML/CSS/JS frontend</li>
+                        <li>Write technical specification document</li>
+                    </ul>
+                </div>
+
+                <div class="section">
+                    <h4>📚 What You Learn:</h4>
+                    <p>Planning before coding saves time. You'll learn to design systems, plan architecture, and think through requirements before implementation.</p>
+                </div>
+
+                <div class="section">
+                    <h4>✅ Expected Output:</h4>
+                    <p>Design document with UI sketches, database schema, API endpoints list, feature requirements, technical decisions documented.</p>
+                </div>
+
+                <div class="proof">
+                    <h4>📸 Proof of Completion:</h4>
+                    <p>Design document + sketches to <a href="https://wa.me/923461115757" class="whatsapp-link" target="_blank">WhatsApp</a></p>
+                </div>
+            </div>
+
+            <div class="task">
+                <h3>Task 7.2: Build the Backend API <span class="task-time">4 hours</span></h3>
+                
+                <div class="section">
+                    <h4>🎯 What To Do:</h4>
+                    <p>Create <code>dashboard_api.py</code> with:</p>
+                    <ul>
+                        <li>Flask app with SQLite database</li>
+                        <li>Database models: Task (id, name, type, schedule, status, created_at, last_run, next_run, logs)</li>
+                        <li>API endpoints:
+                            <ul>
+                                <li>GET /api/tasks - list all tasks with pagination</li>
+                                <li>POST /api/tasks - create new task</li>
+                                <li>GET /api/tasks/:id - get task details</li>
+                                <li>PUT /api/tasks/:id - update task</li>
+                                <li>DELETE /api/tasks/:id - delete task</li>
+                                <li>POST /api/tasks/:id/run - manually trigger task</li>
+                                <li>GET /api/tasks/:id/logs - get task execution logs</li>
+                                <li>GET /api/stats - dashboard statistics</li>
+                            </ul>
+                        </li>
+                        <li>Task types: scraper, api_call, data_processor, scheduled_job</li>
+                        <li>Status tracking: pending, running, completed, failed</li>
+                        <li>Background task execution (use threading or APScheduler)</li>
+                        <li>Comprehensive logging for all operations</li>
+                        <li>Error handling and validation</li>
+                    </ul>
+                </div>
+
+                <div class="section">
+                    <h4>📚 What You Learn:</h4>
+                    <p>This combines Flask, databases, background tasks, and API design. You're building a real production-grade backend that can power automation workflows.</p>
+                </div>
+
+                <div class="section">
+                    <h4>🎮 Fun Activity:</h4>
+                    <p>Create sample tasks: a scraper that runs every hour, an API caller that runs daily, a data processor. Watch them execute automatically and update their status.</p>
+                </div>
+
+                <div class="section">
+                    <h4>✅ Expected Output:</h4>
+                    <p>Full REST API running, test all endpoints with curl/Postman, database with tasks table populated, background tasks executing, logs being generated.</p>
+                </div>
+
+                <div class="youtube-queries">
+                    <h4>🔍 YouTube Search Queries:</h4>
+                    <code>Flask REST API complete tutorial</code>
+                    <code>Flask background tasks</code>
+                    <code>Flask SQLite CRUD operations</code>
+                    <code>Building automation dashboard backend</code>
+                </div>
+
+                <div class="proof">
+                    <h4>📸 Proof of Completion:</h4>
+                    <p>API code + database + curl test results + running task logs to <a href="https://wa.me/923461115757" class="whatsapp-link" target="_blank">WhatsApp</a></p>
+                </div>
+            </div>
+
+            <div class="task">
+                <h3>Task 7.3: Build the Frontend Dashboard <span class="task-time">4 hours</span></h3>
+                
+                <div class="section">
+                    <h4>🎯 What To Do:</h4>
+                    <p>Create <code>templates/dashboard.html</code> with:</p>
+                    <ul>
+                        <li>Clean, modern UI using HTML/CSS/JavaScript (no frameworks needed)</li>
+                        <li>Dashboard overview: total tasks, running tasks, completed today, failed tasks</li>
+                        <li>Task list table: name, type, status, last run, next run, actions</li>
+                        <li>Add task form: name, type, schedule, configuration</li>
+                        <li>Task detail view: full info, execution history, logs</li>
+                        <li>Run button to manually trigger tasks</li>
+                        <li>Real-time status updates (use fetch API to poll backend)</li>
+                        <li>Log viewer with filtering and search</li>
+                        <li>Responsive design (works on mobile)</li>
+                        <li>Color-coded status indicators (green=success, red=failed, yellow=running)</li>
+                    </ul>
+                </div>
+
+                <div class="section">
+                    <h4>📚 What You Learn:</h4>
+                    <p>Frontend development, DOM manipulation, fetch API, async JavaScript, UI/UX design, responsive design, real-time data updates, and connecting frontend to backend.</p>
+                </div>
+
+                <div class="section">
+                    <h4>🎮 Fun Activity:</h4>
+                    <p>Make the dashboard look professional - add animations, smooth transitions, loading spinners. Make it something you'd be proud to show off.</p>
+                </div>
+
+                <div class="section">
+                    <h4>✅ Expected Output:</h4>
+                    <p>Beautiful, functional dashboard that displays all tasks, allows adding new ones, shows real-time status, and lets you trigger tasks manually.</p>
+                </div>
+
+                <div class="youtube-queries">
+                    <h4>🔍 YouTube Search Queries:</h4>
+                    <code>HTML CSS dashboard design</code>
+                    <code>JavaScript fetch API tutorial</code>
+                    <code>Building admin dashboard from scratch</code>
+                    <code>Responsive web design CSS Grid</code>
+                </div>
+
+                <div class="proof">
+                    <h4>📸 Proof of Completion:</h4>
+                    <p>Screenshots of dashboard + video showing adding task, triggering it, viewing logs to <a href="https://wa.me/923461115757" class="whatsapp-link" target="_blank">WhatsApp</a></p>
+                </div>
+            </div>
+
+            <div class="task">
+                <h3>Task 7.4: Deploy Everything <span class="task-time">2 hours</span></h3>
+                
+                <div class="section">
+                    <h4>🎯 What To Do:</h4>
+                    <p>Deploy your automation platform to production:</p>
+                    <ul>
+                        <li>Set up environment variables properly (use .env file)</li>
+                        <li>Configure production settings (debug=False, proper logging)</li>
+                        <li>Set up systemd service for the Flask app</li>
+                        <li>Configure nginx as reverse proxy</li>
+                        <li>Set up SSL certificate (Let's Encrypt)</li>
+                        <li>Deploy to a VPS or use Cloudflare Tunnel</li>
+                        <li>Test all endpoints from external network</li>
+                        <li>Set up monitoring and health checks</li>
+                        <li>Document the deployment process</li>
+                        <li>Create a README with setup instructions</li>
+                    </ul>
+                </div>
+
+                <div class="section">
+                    <h4>📚 What You Learn:</h4>
+                    <p>Production deployment, server configuration, reverse proxies, SSL/TLS, systemd services, environment management, and DevOps basics.</p>
+                </div>
+
+                <div class="section">
+                    <h4>🎮 Fun Activity:</h4>
+                    <p>Share your live dashboard URL with friends. Show them you built a real automation platform that's running on the internet!</p>
+                </div>
+
+                <div class="section">
+                    <h4>✅ Expected Output:</h4>
+                    <p>Live URL with HTTPS, dashboard accessible from anywhere, all features working, background tasks running automatically.</p>
+                </div>
+
+                <div class="youtube-queries">
+                    <h4>🔍 YouTube Search Queries:</h4>
+                    <code>Deploy Flask app to production</code>
+                    <code>nginx reverse proxy setup</code>
+                    <code>systemd service tutorial</code>
+                    <code>Cloudflare Tunnel setup</code>
+                </div>
+
+                <div class="proof">
+                    <h4>📸 Proof of Completion:</h4>
+                    <p>Live URL + deployment documentation + systemd status screenshot to <a href="https://wa.me/923461115757" class="whatsapp-link" target="_blank">WhatsApp</a></p>
+                </div>
+            </div>
+
+            <div class="task">
+                <h3>Task 7.5: Final Challenge - LeetCode Three Sum <span class="task-time">1.5 hours</span></h3>
+                
+                <div class="section">
+                    <h4>🎯 What To Do:</h4>
+                    <p>Solve the <strong>Three Sum</strong> problem on LeetCode:</p>
+                    <ul>
+                        <li>Go to LeetCode and find "15. 3Sum"</li>
+                        <li>Read the problem carefully - find all unique triplets that sum to zero</li>
+                        <li>Think about the algorithm (hint: sort + two pointers)</li>
+                        <li>Write the solution in Python</li>
+                        <li>Handle edge cases (duplicates, empty array, etc.)</li>
+                        <li>Optimize for time complexity (O(n²) is achievable)</li>
+                        <li>Test with multiple test cases</li>
+                        <li>Submit and get it accepted</li>
+                        <li>Write comments explaining your approach</li>
+                        <li>Try to solve it without looking at solutions first!</li>
+                    </ul>
+                </div>
+
+                <div class="section">
+                    <h4>📚 What You Learn:</h4>
+                    <p>Algorithm design, two-pointer technique, sorting strategies, handling duplicates, time/space complexity analysis, and problem-solving skills.</p>
+                </div>
+
+                <div class="section">
+                    <h4>🎮 Fun Activity:</h4>
+                    <p>After solving it, try to optimize further. Can you make it faster? Can you write it in fewer lines? Challenge yourself!</p>
+                </div>
+
+                <div class="section">
+                    <h4>✅ Expected Output:</h4>
+                    <p>Accepted solution on LeetCode, code with comments explaining the approach, time/space complexity analysis written out.</p>
+                </div>
+
+                <div class="youtube-queries">
+                    <h4>🔍 YouTube Search Queries:</h4>
+                    <code>Three Sum LeetCode explanation</code>
+                    <code>Two pointer technique tutorial</code>
+                    <code>Algorithm optimization strategies</code>
+                </div>
+
+                <div class="proof">
+                    <h4>📸 Proof of Completion:</h4>
+                    <p>LeetCode accepted screenshot + your code with explanation to <a href="https://wa.me/923461115757" class="whatsapp-link" target="_blank">WhatsApp</a></p>
+                </div>
+            </div>
+
+            <div class="day-summary">
+                <h3>🎊 Day 7 Complete!</h3>
+                <p>You've built a complete automation platform from scratch! You now have a production-ready system that can run scrapers, process data, call APIs, and manage workflows automatically. This is the culmination of everything you've learned this week.</p>
+            </div>
+        </div>
+
+        <div class="footer">
+            <h2>🏆 Bootcamp Complete - You're Now an Automation Engineer!</h2>
+            <p>You've covered:</p>
+            <ul>
+                <li>✅ Python fundamentals and advanced concepts</li>
+                <li>✅ Web scraping with Selenium, BeautifulSoup, and Scrapy</li>
+                <li>✅ Data handling, cleaning, and processing</li>
+                <li>✅ Backend development with Flask</li>
+                <li>✅ Database operations and SQL</li>
+                <li>✅ API development and integration</li>
+                <li>✅ Automation workflows and scheduling</li>
+                <li>✅ Docker and containerization</li>
+                <li>✅ Multiple programming languages (Python, Go, Rust, Node.js)</li>
+                <li>✅ Production deployment and DevOps</li>
+                <li>✅ Algorithm problem-solving</li>
+            </ul>
+            <p class="final-message">Remember: <strong>Use GPT immediately for anything you don't understand.</strong> Don't waste time being stuck - ask, learn, and move forward!</p>
+            <p class="final-message">Submit ALL proof of completion to <a href="https://wa.me/923461115757" class="whatsapp-link" target="_blank">+92 346 1115757 on WhatsApp</a></p>
+            <p class="final-message">Now go build something amazing! 🚀</p>
+        </div>
+    </div>
+
+    <script>
+        // Add smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Add task completion tracking (optional enhancement)
+        document.querySelectorAll('.task').forEach(task => {
+            task.addEventListener('click', function() {
+                this.classList.toggle('completed');
+            });
+        });
+    </script>
+</body>
+</html>

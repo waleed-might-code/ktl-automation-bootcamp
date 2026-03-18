@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script data-pexo-debug>
+(function(){
+  window.__PEXO_ERRORS__=[];
+  window.onerror=function(m,s,l,c,e){window.__PEXO_ERRORS__.push({type:'error',msg:m,src:s,line:l,col:c});console.error('[PEXO]',m,s+':'+l);};
+  window.addEventListener('unhandledrejection',function(e){window.__PEXO_ERRORS__.push({type:'promise',msg:String(e.reason)});console.error('[PEXO] Unhandled:',e.reason);});
+  var _ce=console.error;console.error=function(){_ce.apply(console,arguments);window.__PEXO_ERRORS__.push({type:'console.error',msg:Array.from(arguments).join(' ')});};
+})();
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura Checker</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #0a0a0a;
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 500px;
+            width: 100%;
+        }
+        
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 40px rgba(102, 126, 234, 0.5);
+            filter: drop-shadow(0 0 20px rgba(102, 126, 234, 0.3));
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #888;
+            margin-bottom: 40px;
+            font-size: 1.1rem;
+        }
+        
+        .upload-section {
+            margin-bottom: 25px;
+        }
+        
+        .upload-label {
+            display: block;
+            color: #aaa;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        
+        .upload-area {
+            border: 2px dashed #333;
+            border-radius: 16px;
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: #111;
+        }
+        
+        .upload-area:hover {
+            border-color: #667eea;
+            background: #151515;
+        }
+        
+        .upload-area.dragover {
+            border-color: #667eea;
+            background: #1a1a2e;
+        }
+        
+        .upload-icon {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .upload-text {
+            color: #888;
+            font-size: 0.95rem;
+        }
+        
+        input[type="file"] {
+            display: none;
+        }
+        
+        .text-input {
+            width: 100%;
+            padding: 15px;
+            background: #111;
+            border: 2px solid #333;
+            border-radius: 12px;
+            color: #fff;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+        
+        .text-input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .text-input::placeholder {
+            color: #555;
+        }
+        
+        .or-divider {
+            text-align: center;
+            color: #555;
+            margin: 10px 0;
+            font-size: 0.9rem;
+        }
+
+        
+        .analyze-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 12px;
+            color: #fff;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 30px;
+        }
+        
+        .analyze-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+        
+        .analyze-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .loading {
+            display: none;
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        .loading.active {
+            display: block;
+        }
+        
+        .spinner {
+            border: 3px solid #333;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 10px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            overflow-y: auto;
+            padding: 20px;
+        }
+        
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background: #111;
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 500px;
+            width: 100%;
+            position: relative;
+            border: 1px solid #333;
+        }
+
+        
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            color: #888;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+        
+        .close-btn:hover {
+            color: #fff;
+        }
+        
+        .result-card {
+            background: #1a1a1a;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border: 1px solid #222;
+        }
+        
+        .result-label {
+            color: #888;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+        
+        .result-value {
+            color: #fff;
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+        
+        .result-emoji {
+            font-size: 2rem;
+            margin-right: 10px;
+        }
+        
+        .share-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 16px;
+            padding: 25px;
+            margin-top: 20px;
+            text-align: center;
+        }
+        
+        .share-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .share-card p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .share-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: #fff;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: all 0.3s ease;
+        }
+        
+        .share-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        
+        .error {
+            background: #ff4444;
+            color: #fff;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            display: none;
+        }
+        
+        .error.active {
+            display: block;
+        }
+        
+        .file-preview {
+            color: #667eea;
+            font-size: 0.9rem;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>✨ Aura Checker</h1>
+        <p class="subtitle">Your face + your music = your vibe</p>
+        
+        <form id="analyzeForm">
+            <div class="upload-section">
+                <label class="upload-label">📸 Upload Your Selfie</label>
+                <div class="upload-area" id="selfieUpload">
+                    <div class="upload-icon">🤳</div>
+                    <div class="upload-text">Click or drag your selfie here</div>
+                    <div class="file-preview" id="selfiePreview"></div>
+                </div>
+                <input type="file" id="selfieInput" accept="image/*" required>
+            </div>
+            
+            <div class="upload-section">
+                <label class="upload-label">🎵 Your Music Taste</label>
+                <div class="upload-area" id="musicUpload">
+                    <div class="upload-icon">📱</div>
+                    <div class="upload-text">Upload Spotify screenshot</div>
+                    <div class="file-preview" id="musicPreview"></div>
+                </div>
+                <input type="file" id="musicInput" accept="image/*">
+                
+                <div class="or-divider">— OR —</div>
+                
+                <input type="text" class="text-input" id="musicText" 
+                       placeholder="Paste Spotify link or describe your music taste...">
+            </div>
+            
+            <button type="submit" class="analyze-btn">Check My Aura ✨</button>
+        </form>
+        
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>Analyzing your aura...</p>
+        </div>
+        
+        <div class="error" id="error"></div>
+    </div>
+
+    
+    <div class="modal" id="resultModal">
+        <div class="modal-content">
+            <button class="close-btn" id="closeModal">×</button>
+            
+            <div id="resultContent"></div>
+            
+            <div class="share-card" id="shareCard">
+                <h3 id="shareTitle"></h3>
+                <p id="shareText"></p>
+            </div>
+            
+            <button class="share-btn" onclick="shareResult()">Share Result 📤</button>
+        </div>
+    </div>
+    
+    <script>
+        const selfieUpload = document.getElementById('selfieUpload');
+        const selfieInput = document.getElementById('selfieInput');
+        const selfiePreview = document.getElementById('selfiePreview');
+        const musicUpload = document.getElementById('musicUpload');
+        const musicInput = document.getElementById('musicInput');
+        const musicPreview = document.getElementById('musicPreview');
+        const musicText = document.getElementById('musicText');
+        const form = document.getElementById('analyzeForm');
+        const loading = document.getElementById('loading');
+        const error = document.getElementById('error');
+        const modal = document.getElementById('resultModal');
+        const closeModal = document.getElementById('closeModal');
+        
+        // Selfie upload handlers
+        selfieUpload.addEventListener('click', () => selfieInput.click());
+        selfieInput.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) {
+                selfiePreview.textContent = '✓ ' + e.target.files[0].name;
+            }
+        });
+        
+        selfieUpload.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            selfieUpload.classList.add('dragover');
+        });
+        
+        selfieUpload.addEventListener('dragleave', () => {
+            selfieUpload.classList.remove('dragover');
+        });
+        
+        selfieUpload.addEventListener('drop', (e) => {
+            e.preventDefault();
+            selfieUpload.classList.remove('dragover');
+            if (e.dataTransfer.files.length > 0) {
+                selfieInput.files = e.dataTransfer.files;
+                selfiePreview.textContent = '✓ ' + e.dataTransfer.files[0].name;
+            }
+        });
+
+        
+        // Music upload handlers
+        musicUpload.addEventListener('click', () => musicInput.click());
+        musicInput.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) {
+                musicPreview.textContent = '✓ ' + e.target.files[0].name;
+            }
+        });
+        
+        musicUpload.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            musicUpload.classList.add('dragover');
+        });
+        
+        musicUpload.addEventListener('dragleave', () => {
+            musicUpload.classList.remove('dragover');
+        });
+        
+        musicUpload.addEventListener('drop', (e) => {
+            e.preventDefault();
+            musicUpload.classList.remove('dragover');
+            if (e.dataTransfer.files.length > 0) {
+                musicInput.files = e.dataTransfer.files;
+                musicPreview.textContent = '✓ ' + e.dataTransfer.files[0].name;
+            }
+        });
+        
+        // Form submission
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            if (!selfieInput.files.length) {
+                showError('Please upload a selfie');
+                return;
+            }
+            
+            if (!musicInput.files.length && !musicText.value.trim()) {
+                showError('Please upload a Spotify screenshot or enter your music taste');
+                return;
+            }
+            
+            const formData = new FormData();
+            formData.append('selfie', selfieInput.files[0]);
+            
+            if (musicInput.files.length > 0) {
+                formData.append('music', musicInput.files[0]);
+            }
+            
+            if (musicText.value.trim()) {
+                formData.append('music_text', musicText.value.trim());
+            }
+            
+            loading.classList.add('active');
+            error.classList.remove('active');
+            
+            try {
+                const response = await fetch('/analyze', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const data = await response.json();
+                
+                if (!response.ok) {
+                    throw new Error(data.error || 'Analysis failed');
+                }
+                
+                displayResult(data);
+            } catch (err) {
+                showError(err.message);
+            } finally {
+                loading.classList.remove('active');
+            }
+        });
+
+        
+        function displayResult(data) {
+            const resultContent = document.getElementById('resultContent');
+            resultContent.innerHTML = `
+                <div class="result-card">
+                    <div class="result-label">✨ Aura Score</div>
+                    <div class="result-value"><span class="result-emoji">⭐</span>${data.aura_score || 'N/A'}</div>
+                </div>
+                
+                <div class="result-card">
+                    <div class="result-label">🎭 Aura Archetype</div>
+                    <div class="result-value"><span class="result-emoji">👑</span>${data.aura_archetype || 'N/A'}</div>
+                </div>
+                
+                <div class="result-card">
+                    <div class="result-label">🎵 Face to Music Match</div>
+                    <div class="result-value"><span class="result-emoji">🎯</span>${data.face_music_match || 'N/A'}</div>
+                </div>
+                
+                <div class="result-card">
+                    <div class="result-label">💫 Strongest Vibes</div>
+                    <div class="result-value"><span class="result-emoji">✨</span>${data.vibe_words || 'N/A'}</div>
+                </div>
+                
+                <div class="result-card">
+                    <div class="result-label">🎬 The Verdict</div>
+                    <div class="result-value"><span class="result-emoji">💬</span>${data.verdict || 'N/A'}</div>
+                </div>
+            `;
+            
+            document.getElementById('shareTitle').textContent = data.aura_archetype || 'Your Aura';
+            document.getElementById('shareText').textContent = data.verdict || '';
+            
+            modal.classList.add('active');
+        }
+        
+        function showError(message) {
+            error.textContent = message;
+            error.classList.add('active');
+        }
+        
+        closeModal.addEventListener('click', () => {
+            modal.classList.remove('active');
+        });
+        
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.classList.remove('active');
+            }
+        });
+        
+        function shareResult() {
+            const title = document.getElementById('shareTitle').textContent;
+            const text = document.getElementById('shareText').textContent;
+            const shareText = `${title}\n\n${text}\n\n✨ Check your aura at Aura Checker`;
+            
+            if (navigator.share) {
+                navigator.share({ text: shareText }).catch(() => {});
+            } else {
+                navigator.clipboard.writeText(shareText).then(() => {
+                    alert('Result copied to clipboard!');
+                });
+            }
+        }
+    </script>
+</body>
+</html>
